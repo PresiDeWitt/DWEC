@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ejercicio: Temporizador</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;margin:18px}button{margin-left:8px}</style>
+</head>
+<body>
+  <h1>Temporizador — tiempo de permanencia</h1>
+  <div>
+    <span id="min">0</span> minutos : <span id="sec">0</span> segundos
+    <button id="reiniciar">Reiniciar temporizador</button>
+  </div>
+
+  <script>
+    let s = 0;
+    let elMin = document.getElementById('min');
+    let elSec = document.getElementById('sec');
+
+    let id = setInterval(function() {
+        s++;
+        elMin.textContent = Math.floor(s/60);
+        elSec.textContent = s%60;
+        },
+        1000);
+    document.getElementById('reiniciar').onclick = function(){
+        s = 0; elMin.textContent = 0;
+        elSec.textContent = 0;
+    };
+    window.addEventListener('beforeunload', function(){
+        clearInterval(id);
+    });
+  </script>
+</body>
+</html>

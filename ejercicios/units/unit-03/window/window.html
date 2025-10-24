@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Control de Ventana Emergente</h1>
+    <button id="abrir">Abrir Ventana</button>
+    <button id="escribir">Escribir en Ventana</button>
+    <button id="mover">Mover Ventana</button>
+    <button id="redimensionar">Redimensionar Ventana</button>
+    <button id="cerrar">Cerrar Ventana</button>
+    <p id="estado">Estado: </p>
+
+    <script>
+        var w = null;
+        var estado = document.getElementById('estado');
+        function abrir(){ w = window.open('','vent','width=400,height=400'); if(!w) estado.textContent='Popup bloqueado'; else estado.textContent='Ventana abierta'; }
+        function escribir(){ if(w && !w.closed) w.document.body.innerHTML='<h3>Soy una nueva ventana</h3>'; else estado.textContent='Abre la ventana primero'; }
+        function mover(){ if(w && !w.closed) w.moveTo(200,300); else estado.textContent='Abre la ventana primero'; }
+        function redimensionar(){ if(w && !w.closed) w.resizeTo(600,600); else estado.textContent='Abre la ventana primero'; }
+        function cerrar(){ if(w && !w.closed) w.close(); estado.textContent='Ventana cerrada'; }
+
+        document.getElementById('abrir').onclick = abrir;
+        document.getElementById('escribir').onclick = escribir;
+        document.getElementById('mover').onclick = mover;
+        document.getElementById('redimensionar').onclick = redimensionar;
+        document.getElementById('cerrar').onclick = cerrar;
+    </script>
+</body>
+</html>

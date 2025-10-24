@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bonoloto</title>
+
+</head>
+<body>
+<div class="card">
+    <h1>Bonoloto</h1>
+    <p>Genera 6 números (1–49) y un complementario (1–9)</p>
+
+    <div class="numbers" id="resultado"></div>
+
+    <div>
+        <button onclick="generar()">Generar</button>
+        <button onclick="copiar()">Copiar</button>
+        <button onclick="reiniciar()">Reiniciar</button>
+    </div>
+</div>
+
+<script>
+    function generar() {
+        const cont = document.getElementById('resultado')
+        cont.innerHTML = ''
+        const nums = []
+        while (nums.length < 6) {
+            let n = Math.floor(Math.random() * 49) + 1
+            if (!nums.includes(n)) nums.push(n)
+        }
+        nums.sort((a,b)=>a-b)
+        nums.forEach(n => {
+            const el = document.createElement('div')
+            el.className = 'ball'
+            el.textContent = n
+            cont.appendChild(el)
+        })
+        const c = Math.floor(Math.random() * 9) + 1
+        const elc = document.createElement('div')
+        elc.className = 'ball complementario'
+        elc.textContent = c
+        cont.appendChild(elc)
+        cont.dataset.texto = `Bonoloto: ${nums.join(', ')} | Complementario: ${c}`
+    }
+
+    function copiar() {
+        const cont = document.getElementById('resultado')
+        if (!cont.dataset.texto) return alert('Genera un sorteo primero.')
+        navigator.clipboard.writeText(cont.dataset.texto)
+        alert('Resultado copiado al portapapeles.')
+    }
+
+    function reiniciar() {
+        document.getElementById('resultado').innerHTML = ''
+    }
+</script>
+</body>
+</html>

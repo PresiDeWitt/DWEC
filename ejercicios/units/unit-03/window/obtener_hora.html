@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ejercicio: Obtener la hora actual</title>
+  <style>
+
+      body{
+      font-family:Arial,Helvetica,sans-serif;
+      margin:18px
+  }
+
+      label,input{
+      margin-right:8px
+  }
+
+  </style>
+</head>
+<body>
+  <h1>Obtener la hora actual</h1>
+  <div>
+    <label>Horas: <input id="hora" size="2"></label>
+    <label>Minutos: <input id="min" size="2"></label>
+    <label>Segundos: <input id="seg" size="2"></label>
+    <button id="actualizar">Actualizar hora</button>
+  </div>
+
+  <script>
+    function upd(){
+      var d = new Date();
+      document.getElementById('hora').value = d.getHours();
+      document.getElementById('min').value = d.getMinutes();
+      document.getElementById('seg').value = d.getSeconds();
+    }
+    document.getElementById('actualizar').onclick = upd;
+    upd();
+  </script>
+</body>
+</html>
