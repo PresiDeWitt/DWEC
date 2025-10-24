@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Runner — Ejercicio JS</title>
+  <link rel="stylesheet" href="../../../web/public/css/global.css">
+  <style>pre{background:#f5f5f5;padding:8px;border-radius:6px;overflow:auto}</style>
+</head>
+<body>
+  <main class="container">
+    <h1>Runner de ejercicios JS</h1>
+    <div class="card">
+      <div id="msg">Cargando...</div>
+      <div id="frameWrap" class="mt-8"></div>
+      <p class="mt-8 small">Los scripts se ejecutan dentro de un iframe aislado para evitar interferencias con esta página.</p>
+      <p class="mt-8"><a id="linkBack" href="index.html">Volver a la lista</a></p>
+    </div>
+  </main>
+
+  <script>
+    function getParam(name){
+      var url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+    var file = getParam('file');
+    var msg = document.getElementById('msg');
+    var frameWrap = document.getElementById('frameWrap');
+    var linkBack = document.getElementById('linkBack');
+
+    if (!file) {
+      msg.textContent = 'No se indicó archivo.';
+    } else {
+      msg.innerHTML = 'Ejecutando: <strong>' + file + '</strong>';
+      // Crear un iframe y usar srcdoc para inyectar un HTML mínimo que cargue el script
+      try {
+        var iframe = document.createElement('iframe');
+        iframe.style.width = '100%';
+        iframe.style.height = '360px';
+        iframe.style.border = '1px solid var(--border)';
+        iframe.setAttribute('sandbox', 'allow-scripts');
+        // Construir contenido seguro: charset, título y script
+        var srcdoc = "<!doctype html><html><head><meta charset='utf-8'><title>Runner</title></head><body>" +
+          "<div id=\"root\"></div>" +
+          "<script>window.onerror=function(m,u,l){parent.postMessage({type:'runner-error',msg:m,url:u,line:l}, '*');};</script>" +
+          "<script src='" + file + "'></script>" +
+          "</body></html>";
+        iframe.srcdoc = srcdoc;
+        // Escuchar mensajes de error desde el iframe
+        window.addEventListener('message', function(e){
+          if (e.data && e.data.type === 'runner-error'){
+            msg.innerHTML += '<br><strong>Error en script:</strong> ' + e.data.msg + ' (línea ' + e.data.line + ')';
+          }
+        });
+        frameWrap.appendChild(iframe);
+        msg.innerHTML += ' — iframe iniciado.';
+        // Ajustar enlace "abrir en nueva pestaña" a la ruta real del script
+        linkBack.insertAdjacentHTML('afterend', ' <a href="' + file + '" target="_blank">Abrir script en nueva pestaña</a>');
+      } catch (err){
+        msg.textContent = 'No se pudo iniciar el runner: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
